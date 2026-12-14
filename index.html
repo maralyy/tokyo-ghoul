@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Ghoul — O Mundo dos Ghouls</title>
+<meta name="description" content="Uma experiência imersiva inspirada em Tokyo Ghoul: personagens, história, organizações e muito mais.">
+<meta name="theme-color" content="#050506">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Shippori+Mincho:wght@500;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050506'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%23b3000f'/%3E%3Cellipse cx='16' cy='16' rx='2.5' ry='7' fill='%23050506'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Definições SVG reutilizadas (olho de ghoul) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="eyeClip"><path d="M8 60 C60 6 160 6 212 60 C160 114 60 114 8 60Z"/></clipPath>
+    <radialGradient id="scleraG" cx=".5" cy=".5" r=".7">
+      <stop offset="0" stop-color="#1a0204"/><stop offset="1" stop-color="#030203"/>
+    </radialGradient>
+    <radialGradient id="irisG">
+      <stop offset="0" stop-color="#ff3b52"/><stop offset=".6" stop-color="#c3001a"/><stop offset="1" stop-color="#5a000a"/>
+    </radialGradient>
+  </defs>
+</svg>
+
+<!-- Camadas de atmosfera -->
+<canvas id="particles" aria-hidden="true"></canvas>
+<div class="fog" aria-hidden="true"></div>
+<div class="bg-eyes" id="bgEyes" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Cursor temático -->
+<div id="cursorRing" aria-hidden="true"></div>
+<div id="cursorDot" aria-hidden="true"></div>
+
+<!-- Cortina de transição -->
+<div id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b>喰種</b></div>
+
+<!-- TELA DE ENTRADA -->
+<section id="intro" class="intro" aria-label="Tela de entrada">
+  <div class="intro-center">
+    <p class="intro-kicker">東京喰種 &nbsp;·&nbsp; Experiência imersiva</p>
+    <div class="intro-eye" data-eye></div>
+    <h1 class="glitch" data-text="TOKYO GHOUL">TOKYO GHOUL</h1>
+    <p class="intro-quote">“Neste mundo, os fortes devoram os fracos.”</p>
+    <button id="enterBtn" class="btn-blood" type="button"><span>ENTRAR NO MUNDO DOS GHOULS</span></button>
+    <p class="intro-hint">Esta experiência tem áudio — use fones de ouvido para melhor imersão.</p>
+  </div>
+  <div class="intro-hero-photo" id="introPhoto" aria-hidden="true"></div>
+</section>
+
+<!-- APLICAÇÃO -->
+<div id="app" hidden>
+
+  <header class="nav" id="nav">
+    <a class="brand" href="#inicio" data-go="inicio" aria-label="Início">
+      <span class="brand-jp">喰種</span><span class="brand-lat">TOKYO GHOUL</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" type="button" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <nav class="nav-links" id="navLinks" aria-label="Navegação principal">
+      <a href="#inicio" data-go="inicio"><em>01</em>Início</a>
+      <a href="#personagens" data-go="personagens"><em>02</em>Personagens</a>
+      <a href="#historia" data-go="historia"><em>03</em>História</a>
+      <a href="#organizacoes" data-go="organizacoes"><em>04</em>Organizações</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ===== INÍCIO ===== -->
+    <section class="page" id="page-inicio" data-page="inicio">
+      <div class="hero">
+        <div class="hero-art" id="heroPhoto"></div>
+        <div class="hero-eye" data-eye></div>
+        <p class="eyebrow">喰種の世界へようこそ</p>
+        <h2 class="hero-title">Bem-vindo ao<br><span>mundo dos ghouls</span></h2>
+        <p class="hero-lead">Entre a luz de uma cafeteria silenciosa e a escuridão das ruas de Tóquio, humanos e ghouls disputam o direito de existir. Aqui você explora personagens, história e as forças que moldam esse universo.</p>
+        <div class="hero-actions">
+          <button class="btn-blood" type="button" data-go="personagens"><span>CONHECER OS PERSONAGENS</span></button>
+          <button class="btn-ghost" type="button" data-go="historia"><span>LER A HISTÓRIA</span></button>
+        </div>
+        <div class="scroll-cue" aria-hidden="true"><i></i></div>
+      </div>
+
+      <section class="block reveal">
+        <header class="sec-head">
+          <p class="eyebrow">Fundamentos</p>
+          <h2>Os quatro tipos de <span>Kagune</span></h2>
+          <p class="sec-sub">O kagune é a arma biológica de cada ghoul, formada a partir de células especiais. Escolha um tipo para entender suas características.</p>
+        </header>
+        <div class="kagune-lab">
+          <div class="tabs" role="tablist" aria-label="Tipos de kagune" id="kaguneTabs"></div>
+          <div class="kagune-panel" id="kagunePanel" role="tabpanel"></div>
+        </div>
+      </section>
+
+      <section class="block reveal">
+        <header class="sec-head">
+          <p class="eyebrow">Explore</p>
+          <h2>Portais do <span>submundo</span></h2>
+        </header>
+        <div class="portals">
+          <button type="button" class="portal" data-go="personagens"><span class="portal-k">人</span><strong>Personagens</strong><small>Oito fichas completas</small></button>
+          <button type="button" class="portal" data-go="historia"><span class="portal-k">史</span><strong>História</strong><small>Linha do tempo das temporadas</small></button>
+          <button type="button" class="portal" data-go="organizacoes"><span class="portal-k">組</span><strong>Organizações</strong><small>Anteiku, CCG, Aogiri e Goat</small></button>
+        </div>
+      </section>
+    </section>
+
+    <!-- ===== PERSONAGENS ===== -->
+    <section class="page" id="page-personagens" data-page="personagens">
+      <header class="sec-head page-head">
+        <p class="eyebrow">人物 · Personagens</p>
+        <h2>Rostos entre a <span>luz e a sombra</span></h2>
+        <p class="sec-sub">Passe o mouse (ou toque) em um card e abra a ficha completa de cada personagem.</p>
+      </header>
+      <div class="chips" id="chips" role="group" aria-label="Filtrar personagens">
+        <button type="button" class="chip active" data-filter="all">Todos</button>
+        <button type="button" class="chip" data-filter="ghoul">Ghouls</button>
+        <button type="button" class="chip" data-filter="ccg">CCG</button>
+        <button type="button" class="chip" data-filter="humano">Humanos</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ===== HISTÓRIA ===== -->
+    <section class="page" id="page-historia" data-page="historia">
+      <header class="sec-head page-head">
+        <p class="eyebrow">物語 · História</p>
+        <h2>Uma queda em <span>quatro atos</span></h2>
+        <p class="sec-sub">Resumo das temporadas do anime. <strong>Atenção:</strong> contém spoilers.</p>
+      </header>
+      <div class="story-intro reveal">
+        <p>Em uma Tóquio onde ghouls — criaturas que só se alimentam de carne humana — vivem escondidos entre as pessoas, um jovem estudante é arrastado para o meio dos dois mundos. Sua jornada é sobre identidade, perda, fome e a pergunta que nunca se cala: é possível pertencer aos dois lados?</p>
+      </div>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- ===== ORGANIZAÇÕES ===== -->
+    <section class="page" id="page-organizacoes" data-page="organizacoes">
+      <header class="sec-head page-head">
+        <p class="eyebrow">組織 · Organizações</p>
+        <h2>Quem move o <span>tabuleiro</span></h2>
+        <p class="sec-sub">Quatro forças com objetivos diferentes — e todas disputam o futuro de Tóquio.</p>
+      </header>
+      <div class="orgs">
+        <div class="tabs vertical" role="tablist" aria-label="Organizações" id="orgTabs"></div>
+        <article class="org-panel" id="orgPanel" role="tabpanel"></article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-eye" data-eye></div>
+      <p class="footer-quote">“Neste mundo, os fortes devoram os fracos.”</p>
+      <p class="footer-note">Projeto de fã, sem fins lucrativos e sem afiliação oficial. <em>Tokyo Ghoul</em> pertence a Sui Ishida, Shueisha e aos respectivos detentores de direitos. Arte e música deste site são originais e geradas por código.</p>
+    </footer>
+
+  </main>
+</div>
+
+<!-- Modal de personagem -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mNome">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-panel">
+    <button class="modal-close" type="button" data-close aria-label="Fechar ficha">✕</button>
+    <button class="modal-nav prev" type="button" id="mPrev" aria-label="Personagem anterior">‹</button>
+    <button class="modal-nav next" type="button" id="mNext" aria-label="Próximo personagem">›</button>
+    <div class="modal-art" id="mArt"></div>
+    <div class="modal-info" id="mInfo">
+      <p class="eyebrow" id="mKanji"></p>
+      <h3 id="mNome"></h3>
+      <p class="m-title" id="mTitulo"></p>
+      <div class="m-sec"><h4>História</h4><p id="mHistoria"></p></div>
+      <div class="m-sec"><h4>Personalidade</h4><p id="mPers"></p></div>
+      <div class="m-sec"><h4>Habilidades</h4><ul class="pills" id="mHab"></ul></div>
+      <div class="m-sec"><h4>Tipo de Kagune</h4><p><strong id="mKag"></strong> — <span id="mKagTxt"></span></p></div>
+      <div class="m-sec"><h4>Curiosidades</h4><ul class="facts" id="mCur"></ul></div>
+    </div>
+  </div>
+</div>
+
+<!-- Controles de áudio -->
+<div class="dock" id="dock" hidden>
+  <button type="button" id="musicBtn" class="dock-btn" aria-pressed="true" title="Ligar/desligar música ambiente">
+    <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="dock-label">Música: <b id="musicState">ON</b></span>
+  </button>
+  <button type="button" id="sfxBtn" class="dock-btn" aria-pressed="true" title="Ligar/desligar efeitos sonoros">
+    <span class="dock-ico" aria-hidden="true">音</span>
+    <span class="dock-label">Efeitos: <b id="sfxState">ON</b></span>
+  </button>
+</div>
+
+<noscript><p style="position:fixed;inset:0;display:grid;place-items:center;background:#050506;color:#eee;z-index:9999;padding:2rem;text-align:center">Este site precisa de JavaScript para funcionar.</p></noscript>
+<script src="script.js"></script>
+</body>
+</html>
